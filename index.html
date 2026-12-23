@@ -449,13 +449,17 @@
       <div class="section-label">02 &mdash; Projects</div>
 
       <div class="proj-item">
-        <div class="proj-name">C++ Limit Order Book Matching Engine</div>
+        <div class="proj-name">C++ Matching Engine + RL Market Maker</div>
         <p class="proj-body">
-          My favorite project — doesn't use any real data, but works beautifully. Single-threaded matching engine hitting 2.43M orders/sec at sub-microsecond latency (p50 300ns). Price-time priority matching, partial fills, O(1) cancellation via hashmap-iterator locator, and IOC/FOK/Market order types. Exposed to Python via pybind11; validated with a 29-test pytest suite covering edge cases and invariant checks.
+          My favorite project. A C++17 limit order book (2.43M orders/sec, p50 300ns, p99 900ns) exposed to Python via pybind11, then used as the environment for a reinforcement learning market maker. Trained PPO against a simulated market of random traders — the agent learned on its own to skew quotes against inventory (wider bid when long, tighter when short), the same idea Avellaneda-Stoikov derive mathematically. On 50 unseen markets, PPO matched Avellaneda-Stoikov with a slight edge (+4% risk-adjusted reward, 31/50 markets) while holding about half the inventory.
         </p>
         <div class="proj-footer">
           <div class="proj-tags">
-            <span class="proj-tag">c++</span>
+            <span class="proj-tag">c++17</span>
+            <span class="proj-tag-sep"></span>
+            <span class="proj-tag">gymnasium</span>
+            <span class="proj-tag-sep"></span>
+            <span class="proj-tag">stable-baselines3</span>
             <span class="proj-tag-sep"></span>
             <span class="proj-tag">pybind11</span>
             <span class="proj-tag-sep"></span>
